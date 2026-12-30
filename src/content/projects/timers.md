@@ -1,37 +1,37 @@
 ---
 title: "timers"
-summary: "zero-drift cli timer in go with an auto-spawning unix socket daemon, cgo-free sqlite history, and native desktop alerts."
+summary: "zero-drift cross-platform cli timer in go with an auto-spawning daemon, windows named pipes + unix sockets, cgo-free sqlite history, and native desktop alerts."
 year: 2026
 order: 2
 stack:
   - go
   - sqlite
+  - named pipes
   - unix sockets
-  - pipewire
 repoUrl: "https://github.com/tgr-wjya/timers"
 metrics:
-  - label: "clock model"
-    value: "wall-clock TargetEnd (suspend-safe)"
+  - label: "platforms"
+    value: "linux, macos, windows (amd64 & arm64)"
   - label: "ipc transport"
-    value: "unix domain sockets / named pipes"
+    value: "unix domain sockets / windows named pipes"
   - label: "persistence"
     value: "modernc.org/sqlite (wal, zero cgo)"
-  - label: "audio fallback"
-    value: "pipewire -> pulse -> alsa -> embedded wav"
+  - label: "install"
+    value: "go install github.com/tgr-wjya/timers/cmd/timer@latest"
 ---
 
 ## why it exists
 
-most desktop timers are either electron apps eating hundreds of megabytes of ram or quick scripts that drift the moment your laptop suspends or hits heavy cpu load. i wanted a single binary that stays out of the way, survives sleep cleanly, and integrates properly with linux desktop tooling.
+most desktop timers are either electron apps eating hundreds of megabytes of ram or quick scripts that drift the moment your laptop suspends or hits heavy cpu load. i wanted a single binary that stays out of the way, survives sleep cleanly, and runs natively across linux, macos, and windows.
 
 ## how it works
 
-running any command like `timer 25m` pings a local unix domain socket (or named pipe on windows). if the daemon is missing or the socket is stale, the client automatically spawns a detached background process, waits for readiness, and sends the request.
+running any command like `timer 25m` pings a local unix domain socket on linux/macos or a windows named pipe (`\\.\pipe\timers-<user>` via `go-winio`). if the daemon is missing, the client spawns a detached background process (`Setsid` on unix, `HideWindow` + `CREATE_NO_WINDOW` on windows), waits for readiness, and sends the request.
 
-instead of incrementing ticks on `time.Sleep`, every timer stores an absolute wall-clock target (`TargetEnd = StartedAt + Duration`). pausing captures elapsed duration and shifts `TargetEnd` on resume, so system suspend never causes drift. session history and daily completion stats go into pure-go sqlite (`modernc.org/sqlite`) with wal mode enabled, so there is no cgo toolchain required to cross-compile.
+instead of incrementing ticks on `time.Sleep`, every timer stores an absolute wall-clock target (`TargetEnd = StartedAt + Duration`). pausing captures elapsed duration and shifts `TargetEnd` on resume, so system suspend never causes drift. session history and daily completion stats go into pure-go sqlite (`modernc.org/sqlite`) with wal mode enabled and os-idiomatic paths (`XDG` on linux, `Application Support` on macos, `%AppData%` on windows).
 
-output is tty-aware: interactive terminals get unicode clock glyphs, filament gauges, and osc 2 tab title updates, while piped stdout strips ansi codes cleanly.
+output is tty-aware and enables `ENABLE_VIRTUAL_TERMINAL_PROCESSING` on windows consoles: interactive terminals get unicode clock glyphs, filament gauges, and osc 2 tab title updates, while piped stdout strips ansi codes cleanly.
 
 ## tradeoffs
 
-platform process detachment lives in separate `proc_unix.go` (`Setsid: true`) and `proc_windows.go` files rather than wrapping everything in a premature abstraction layer. desktop notifications invoke native tools (`notify-send`, `osascript`, windows toast), and audio cascades from pipewire (`pw-play`) down to pulseaudio, alsa, an embedded 44.1 khz wav chime via `//go:embed`, and finally the terminal bell. it favors predictable zero-dependency builds over custom gui polish.
+notifications and audio avoid shell interpolation and console flashes by passing strings through `argv` (`osascript`) or XML-escaped environment variables (hidden powershell toast with PowerShell's registered AUMID). audio cascades from platform defaults to an atomically cached embedded 44.1 kHz wav chime via `//go:embed`. github actions tests across linux, macos, and windows and cross-compiles all six `CGO_ENABLED=0` targets, with goreleaser publishing archives on version tags.
