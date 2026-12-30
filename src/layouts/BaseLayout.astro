@@ -1,0 +1,114 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  isHome?: boolean;
+}
+
+const { title, description, canonicalPath, isHome = false } = Astro.props;
+const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link visually-hidden">skip to content</a>
+
+    <div class="mx-auto flex min-h-svh w-full max-w-[42rem] flex-col px-6 py-10 sm:py-14">
+      <header class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-5">
+        {isHome ? (
+          <span class="text-[0.9375rem] font-medium text-[var(--text)]">tegar wijaya kusuma</span>
+        ) : (
+          <a
+            href="/"
+            class="inline-flex min-h-6 items-center text-[0.9375rem] font-medium text-[var(--text)] no-underline hover:text-[var(--accent)]"
+          >
+            tegar wijaya kusuma
+          </a>
+        )}
+
+        <nav aria-label="Primary">
+          <ul class="flex items-center gap-5 text-[0.875rem] text-[var(--text-muted)]">
+            <li>
+              <a
+                href="https://github.com/tgr-wjya"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-6 items-center no-underline hover:text-[var(--text)]"
+              >
+                github
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/tegar-wijaya-kusuma-591a881b9/"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-6 items-center no-underline hover:text-[var(--text)]"
+              >
+                linkedin
+              </a>
+            </li>
+            <li>
+              <a
+                href="mailto:tgrwjya6371@gmail.com"
+                class="inline-flex min-h-6 items-center no-underline hover:text-[var(--text)]"
+              >
+                email
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <main class="flex-1 py-12 sm:py-14">
+        <slot />
+      </main>
+
+      <footer class="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6 text-[0.875rem] text-[var(--text-dim)]">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a
+            href="https://github.com/tgr-wjya"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-6 items-center no-underline hover:text-[var(--text)]"
+          >
+            github
+          </a>
+          <a
+            href="https://www.linkedin.com/in/tegar-wijaya-kusuma-591a881b9/"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-6 items-center no-underline hover:text-[var(--text)]"
+          >
+            linkedin
+          </a>
+          <a
+            href="mailto:tgrwjya6371@gmail.com"
+            class="inline-flex min-h-6 items-center no-underline hover:text-[var(--text)]"
+          >
+            tgrwjya6371@gmail.com
+          </a>
+        </div>
+        <p class="m-0">made with ◉‿◉</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #111214;
+  --surface: #181a1d;
+  --border: #26292e;
+  --border-hover: #3f4550;
+  --text: #eceef2;
+  --text-muted: #98a0ad;
+  --text-dim: #828b99;
+  --accent: #8cb4ff;
+
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100svh;
+    background-color: var(--bg);
+    color: var(--text);
+    text-align: start;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--text);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    font-weight: 600;
+  }
+
+  p {
+    text-wrap: pretty;
+    max-inline-size: 62ch;
+  }
+
+  a {
+    color: inherit;
+    overflow-wrap: anywhere;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 50;
+  padding: 0.5rem 0.875rem;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.text-link {
+  color: var(--text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--border-hover);
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+
+.text-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.prose {
+  color: var(--text-muted);
+  font-size: 0.96875rem;
+  line-height: 1.7;
+  max-inline-size: 62ch;
+}
+
+.prose > * + * {
+  margin-block-start: 1.15rem;
+}
+
+.prose h2 {
+  margin-block-start: 2.25rem;
+  margin-block-end: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.prose h3 {
+  margin-block-start: 1.75rem;
+  margin-block-end: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.prose p {
+  margin-block: 0;
+}
+
+.prose strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.prose a {
+  color: var(--text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--border-hover);
+}
+
+.prose a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+}
+
+.prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.prose pre code {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

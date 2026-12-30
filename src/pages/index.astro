@@ -1,0 +1,118 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const stackGroups = [
+  { label: 'languages', items: 'python, typescript, go' },
+  { label: 'backend & infra', items: 'bun, hono, sqlite, cloudflare workers, github actions' },
+  { label: 'data & ml', items: 'scikit-learn, shapely, pyproj, pandas' },
+  { label: 'frontend', items: 'astro, react, tailwind css, maplibre gl' },
+];
+---
+
+<BaseLayout
+  title="tegar wijaya kusuma"
+  description="backend engineer building apis, cli tools, and applied ml pipelines with smooth dx."
+  canonicalPath="/"
+  isHome
+>
+  <section class="pb-12">
+    <h1 id="main-content" tabindex="-1" class="text-[clamp(1.625rem,1.25rem+1.2vw,2rem)] font-semibold text-[var(--text)]">
+      tegar wijaya kusuma
+    </h1>
+    <p class="mt-3 text-[1rem] text-[var(--text)]">
+      backend engineer. i build apis, cli tools, and applied ml pipelines with smooth dx.
+    </p>
+    <p class="mt-3 text-[0.9375rem] text-[var(--text-muted)]">
+      currently rebuilding older academic and personal prototypes into fast, reproducible web tools deployed at the edge.
+    </p>
+  </section>
+
+  <section class="pb-12">
+    <h2 class="text-[1.125rem] font-semibold text-[var(--text)]">projects</h2>
+    <ul role="list" class="mt-4 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+      {projects.map((project) => (
+        <li class="py-5">
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="text-[1rem] font-medium text-[var(--text)]">
+              <a
+                href={`/projects/${project.id}/`}
+                class="inline-flex min-h-6 items-center no-underline hover:text-[var(--accent)] hover:underline"
+              >
+                {project.data.title}
+              </a>
+            </h3>
+            <span class="shrink-0 text-[0.875rem] tabular-nums text-[var(--text-dim)]">
+              {project.data.year}
+            </span>
+          </div>
+
+          <p class="mt-1.5 text-[0.9375rem] text-[var(--text-muted)]">
+            {project.data.summary}
+          </p>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[0.875rem]">
+            <span class="text-[var(--text-dim)]">{project.data.stack.join(', ')}</span>
+            <div class="flex items-center gap-4">
+              {project.data.liveUrl && (
+                <a
+                  href={project.data.liveUrl}
+                  rel="noopener noreferrer"
+                  class="text-link inline-flex min-h-6 items-center"
+                >
+                  live<span class="visually-hidden"> demo for {project.data.title}</span>
+                </a>
+              )}
+              <a
+                href={project.data.repoUrl}
+                rel="noopener noreferrer"
+                class="text-link inline-flex min-h-6 items-center"
+              >
+                source<span class="visually-hidden"> code for {project.data.title}</span>
+              </a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pb-12">
+    <h2 class="text-[1.125rem] font-semibold text-[var(--text)]">stack</h2>
+    <dl class="mt-4 divide-y divide-[var(--border)] border-t border-b border-[var(--border)] text-[0.9375rem]">
+      {stackGroups.map((group) => (
+        <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4">
+          <dt class="text-[var(--text-dim)]">{group.label}</dt>
+          <dd class="m-0 text-[var(--text)]">{group.items}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section>
+    <h2 class="text-[1.125rem] font-semibold text-[var(--text)]">elsewhere</h2>
+    <p class="mt-3 text-[0.9375rem] text-[var(--text-muted)]">
+      open to backend and platform engineering roles. reach me at{' '}
+      <a href="mailto:tgrwjya6371@gmail.com" class="text-link">
+        tgrwjya6371@gmail.com
+      </a>
+      , or find my code on{' '}
+      <a href="https://github.com/tgr-wjya" rel="noopener noreferrer" class="text-link">
+        github
+      </a>{' '}
+      and{' '}
+      <a
+        href="https://www.linkedin.com/in/tegar-wijaya-kusuma-591a881b9/"
+        rel="noopener noreferrer"
+        class="text-link"
+      >
+        linkedin
+      </a>
+      .
+    </p>
+  </section>
+</BaseLayout>
