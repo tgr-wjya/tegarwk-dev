@@ -35,4 +35,5 @@ jobs:
           test -f dist/404.html
           test -f dist/projects/edutransit-gis/index.html
           test -f dist/projects/timers/index.html
-          ! grep -q "<script" dist/index.html dist/404.html dist/projects/edutransit-gis/index.html dist/projects/timers/index.html
+          test -f dist/projects/url-shortener/index.html
+          ! grep -q "<script" dist/index.html dist/404.html dist/projects/edutransit-gis/index.html dist/projects/timers/index.html dist/projects/url-shortener/index.html
