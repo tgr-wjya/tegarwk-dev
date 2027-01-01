@@ -13,12 +13,12 @@
     "@fontsource/ibm-plex-mono": "^5.2.5",
     "@fontsource/ibm-plex-sans": "^5.2.5",
     "@tailwindcss/vite": "^4.1.0",
-    "astro": "^5.7.0",
+    "astro": "^7.5.8",
     "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
+    "@astrojs/check": "^0.9.12",
     "typescript": "^5.8.0",
-    "wrangler": "^4.14.0"
+    "wrangler": "^4.177.0"
   }
 }
